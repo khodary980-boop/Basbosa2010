@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جــمــيــلـة فــبــرايــر 👑🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #c2185b;
+      --primary-dark: #880e4f;
+      --primary-light: #fce4ec;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #ffe4ee 50%, #ffd6e7 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --shadow: 0 15px 35px rgba(194, 24, 91, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      color: #3a1c28;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* بتلات ورد متساقطة في الخلفية */
+    .petals-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      font-size: 18px;
+      opacity: 0.75;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg) translateX(0);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg) translateX(30px);
+        opacity: 0.2;
+      }
+    }
+
+    /* ================= شاشة الظرف والباسورد ================= */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(145deg, #ff7597 0%, #ff4d79 50%, #d81b60 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #envelope-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      cursor: pointer;
+      perspective: 1200px;
+      transition: transform 0.4s ease;
+    }
+
+    .envelope-wrapper:not(.open):hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    /* جسم الظرف الفخم */
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      min-height: 250px;
+      background: linear-gradient(160deg, #fff9fb 0%, #ffeef4 100%);
+      border-radius: 22px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 25px 50px rgba(80, 0, 30, 0.35), inset 0 0 20px rgba(212, 175, 55, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 22px;
+      overflow: hidden;
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* غطاء الظرف العلوي */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 135px;
+      background: linear-gradient(180deg, #f8bbd0 0%, #f48fb1 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s ease, opacity 0.5s ease;
+      z-index: 4;
+      border-top: 2px solid var(--gold);
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* الختم الذهبي على الظرف */
+    .wax-seal {
+      position: relative;
+      z-index: 5;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f7df8b, #c59b27 70%, #8c6b12);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25), inset 0 2px 5px rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 18px;
+      border: 2px solid #fff5cc;
+      animation: pulseSeal 2s infinite;
+      transition: all 0.5s ease;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      display: none;
+    }
+
+    .envelope-title {
+      position: relative;
+      z-index: 5;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-align: center;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+      transition: all 0.4s ease;
+    }
+
+    .envelope-hint {
+      position: relative;
+      z-index: 5;
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #9c4668;
+      font-weight: 600;
+    }
+
+    .envelope-wrapper.open .envelope-hint {
+      display: none;
+    }
+
+    /* فورم الباسورد المخفي داخل الظرف */
+    .password-area {
+      width: 100%;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(20px);
+      transition: all 0.6s ease 0.25s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      margin-top: 0;
+    }
+
+    .envelope-wrapper.open .password-area {
+      max-height: 260px;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 18px;
+    }
+
+    .password-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 50px;
+      border: 2px solid #f48fb1;
+      background: #fff;
+      font-size: 1rem;
+      text-align: center;
+      color: var(--primary-dark);
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .password-input::placeholder {
+      color: #b05c7e;
+      font-size: 0.95rem;
+    }
+
+    .password-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(194, 24, 91, 0.15);
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #d81b60, #ad1457);
+      color: #fff;
+      border: none;
+      padding: 12px 38px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(194, 24, 91, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(194, 24, 91, 0.45);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.97);
+    }
+
+    .error-msg {
+      color: #d32f2f;
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-height: 20px;
+      text-align: center;
+    }
+
+    .shake {
+      animation: shakeAnim 0.4s ease;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    /* ================= الصفحة الرئيسية ================= */
+    #main-content {
+      display: none;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 28px 16px 50px;
+      position: relative;
+      z-index: 2;
+      animation: fadeInPage 1s ease forwards;
+    }
+
+    #main-content.visible {
+      display: block;
+    }
+
+    @keyframes fadeInPage {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* العنوان الرئيسي */
+    .header-section {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .main-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-shadow: 0 2px 10px rgba(194, 24, 91, 0.15);
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .countdown-subtitle {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #7b1fa2;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* العداد التنازلي */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .time-box {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 14px 6px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 182, 193, 0.5);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .time-number {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .time-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #7c4d61;
+      margin-top: 4px;
+    }
+
+    /* ================= ركن الأغنية الفخم ================= */
+    .music-player-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 235, 243, 0.96));
+      border-radius: 60px;
+      padding: 12px 16px;
+      box-shadow: 0 12px 30px rgba(194, 24, 91, 0.18), inset 0 0 0 1.5px rgba(212, 175, 55, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* القرص الدوار بصورة */
+    .vinyl-wrapper {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(from 0deg, #2b2b2b, #555, #1a1a1a, #444, #2b2b2b);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), 0 0 0 2px var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      animation: spinVinyl 7s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-wrapper.playing .vinyl-img {
+      animation-play-state: running;
+    }
+
+    /* نقطة منتصف الأسطوانة */
+    .vinyl-center-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .music-info {
+      flex: 1;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .music-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* موجات صوتية متحركة */
+    .equalizer {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+
+    .equalizer span {
+      width: 3px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 3px;
+      transition: height 0.2s;
+    }
+
+    .equalizer.active span:nth-child(1) { animation: eq 0.6s infinite alternate; }
+    .equalizer.active span:nth-child(2) { animation: eq 0.4s infinite alternate 0.2s; }
+    .equalizer.active span:nth-child(3) { animation: eq 0.7s infinite alternate 0.1s; }
+    .equalizer.active span:nth-child(4) { animation: eq 0.5s infinite alternate 0.3s; }
+
+    @keyframes eq {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    .play-pause-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #e91e63, #ad1457);
+      color: #fff;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 5px 15px rgba(233, 30, 99, 0.35);
+      transition: transform 0.2s;
+    }
+
+    .play-pause-btn:hover {
+      transform: scale(1.06);
+    }
+
+    /* ================= قسم الفيديو تحت العداد والأغنية ================= */
+    .video-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid rgba(212, 175, 55, 0.4);
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .video-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .video-card video {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      background: #000;
+      max-height: 460px;
+      object-fit: cover;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ================= بطاقات الصور والكلام ================= */
+    .memories-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .memory-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 192, 203, 0.6);
+      transition: transform 0.3s ease;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .memory-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .memory-caption {
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.75;
+      color: #4a1c30;
+      background: linear-gradient(180deg, #ffffff 0%, #fff7fa 100%);
+      border-top: 2px solid #fce4ec;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- بتلات الورد المتحركة -->
+  <div class="petals-container" id="petals"></div>
+
+  <!-- 1. واجهة الظرف والباسورد -->
+  <div id="envelope-screen">
+    <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()">
+      <div class="envelope-box">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">👑</div>
+        <div class="envelope-title">دوسي هنا يا بسبوستي 🎀👑</div>
+        <div class="envelope-hint">اضغطي لفتح الظرف ✨</div>
+
+        <div class="password-area" onclick="event.stopPropagation()">
+          <input
+            type="password"
+            id="passwordInput"
+            class="password-input"
+            placeholder="اكتبي الباسورد يا 𝑩𝒂𝒔𝒃𝒐𝒔𝒂"
+            onkeydown="if(event.key === 'Enter') checkPassword()"
+          />
+          <button class="submit-btn" onclick="checkPassword()">دوسي هنا</button>
+          <div class="error-msg" id="errorMsg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. الصفحة الثانية (المحتوى الرئيسي) -->
+  <main id="main-content">
+    <header class="header-section">
+      <h1 class="main-title">✨ جــمــيــلـة فــبــرايــر ✨</h1>
+      <div class="countdown-subtitle">بااقي علي اكتمال القمر 🌕🎀</div>
+
+      <!-- العداد التنازلي لتاريخ 20/2/2027 -->
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="time-number" id="seconds">00</div>
+          <div class="time-label">ثانية</div>
+        </div>
+        <div class="time-box">
+          <div class="time-number" id="minutes">00</div>
+          <div class="time-label">دقيقة</div>
+        </div>
+        <div class="time-box">
+          <div class="time-number" id="hours">00</div>
+          <div class="time-label">ساعة</div>
+        </div>
+        <div class="time-box">
+          <div class="time-number" id="days">00</div>
+          <div class="time-label">يوم</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ركن الأغنية بالقرص الدوار -->
+    <section class="music-player-card">
+      <div class="vinyl-wrapper" id="vinylWrapper">
+        <img src="IMG-20261127-WA0010.jpg" alt="صورة القرص" class="vinyl-img" />
+        <div class="vinyl-center-dot"></div>
+      </div>
+
+      <div class="music-info">
+        <div class="music-title">موسيقى جميلة فبراير الخاصة 🤍👑</div>
+        <div class="equalizer" id="equalizer">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <button class="play-pause-btn" id="playPauseBtn" onclick="toggleAudio()" aria-label="تشغيل أو إيقاف">
+        ▶
+      </button>
+
+      <audio id="bgMusic" src="ssstik.io_1790955861239.mp3" loop preload="auto"></audio>
+    </section>
+
+    <!-- الفيديو تحت العداد التنازلي (يعمل بالضغط فقط ويوقف الأغنية تلقائياً) -->
+    <section class="video-card">
+      <div class="video-label">فيديو خاص لـ 𝑩𝒂𝒔𝒃𝒐𝒔𝒂 🎬💖</div>
+      <video
+        id="birthdayVideo"
+        src="lv_7686570191924284692_20261128001521.mp4"
+        controls
+        playsinline
+        preload="metadata"
+      ></video>
+    </section>
+
+    <!-- الصور والكلام بالترتيب المطلوب -->
+    <section class="memories-list">
+      <!-- الصورة 1 -->
+      <article class="memory-card">
+        <img src="IMG-20261127-WA0010.jpg" alt="صورة 1" class="memory-img" />
+        <p class="memory-caption">
+          اللهم إني أستودعك عامًا مضى من عمري، وبارك لي في عامي الجديد، واكتب لي فيه الخير وراحة البال.
+        </p>
+      </article>
+
+      <!-- الصورة 2 -->
+      <article class="memory-card">
+        <img src="IMG-20261127-WA0020.jpg" alt="صورة 2" class="memory-img" />
+        <p class="memory-caption">
+          أتمنى أن يزيل الله كل همّ في قلبي في يومي الجميل هذا فهو يوم عيد ميلادي.
+        </p>
+      </article>
+
+      <!-- الصورة 3 -->
+      <article class="memory-card">
+        <img src="IMG-20261127-WA0023.jpg" alt="صورة 3" class="memory-img" />
+        <p class="memory-caption">
+          اللهم اجعلها سنة تنهل علي الأرزاق كغيث وتحمل معها كل عسر وحزن يا الله.
+        </p>
+      </article>
+
+      <!-- الصورة 4 -->
+      <article class="memory-card">
+        <img src="IMG-20261126-WA0000.jpg" alt="صورة 4" class="memory-img" />
+        <p class="memory-caption">
+          عامٌ جديد يبدأ الآن، مليء بالسلام والراحة والطمأنينة التي أستحقها
+        </p>
+      </article>
+
+      <!-- الصورة 5 -->
+      <article class="memory-card">
+        <img src="IMG-20261127-WA0022.jpg" alt="صورة 5" class="memory-img" />
+        <p class="memory-caption">
+          • اللهم اكتب لي في عامي الجديد فرحاً يغمر قلبي، وتحقيقاً لكل ما أتمنى
+        </p>
+      </article>
+
+      <!-- الصورة 6 -->
+      <article class="memory-card">
+        <img src="IMG-20261126-WA0001.jpg" alt="صورة 6" class="memory-img" />
+        <p class="memory-caption">
+          It’s my birthday؛ أهلاً بعامي الجديد ✨.
+        </p>
+      </article>
+    </section>
+
+    <div class="footer-note">كل سنة وأنتِ أجمل قمر في فبراير 🎀👑</div>
+  </main>
+
+  <script>
+    // توليد بتلات الورد المتساقطة
+    const petalsContainer = document.getElementById('petals');
+    const petalSymbols = ['🌸', '🌹', '✨', '💖', '🎀'];
+    for (let i = 0; i < 22; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.textContent = petalSymbols[i % petalSymbols.length];
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = (6 + Math.random() * 7) + 's';
+      petal.style.animationDelay = (Math.random() * 5) + 's';
+      petal.style.fontSize = (14 + Math.random() * 10) + 'px';
+      petalsContainer.appendChild(petal);
+    }
+
+    // فتح الظرف
+    let isEnvelopeOpen = false;
+    function openEnvelope() {
+      if (isEnvelopeOpen) return;
+      isEnvelopeOpen = true;
+      const wrapper = document.getElementById('envelopeWrapper');
+      wrapper.classList.add('open');
+      setTimeout(() => {
+        document.getElementById('passwordInput').focus();
+      }, 450);
+    }
+
+    // عناصر الصوت والفيديو
+    const bgMusic = document.getElementById('bgMusic');
+    const birthdayVideo = document.getElementById('birthdayVideo');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const vinylWrapper = document.getElementById('vinylWrapper');
+    const equalizer = document.getElementById('equalizer');
+
+    function updateMusicUI(isPlaying) {
+      if (isPlaying) {
+        playPauseBtn.textContent = '❚❚';
+        vinylWrapper.classList.add('playing');
+        equalizer.classList.add('active');
+      } else {
+        playPauseBtn.textContent = '▶';
+        vinylWrapper.classList.remove('playing');
+        equalizer.classList.remove('active');
+      }
+    }
+
+    function playMusic() {
+      // إيقاف الفيديو إذا كان يعمل قبل تشغيل الأغنية
+      if (!birthdayVideo.paused) {
+        birthdayVideo.pause();
+      }
+      bgMusic.play().then(() => {
+        updateMusicUI(true);
+      }).catch(() => {
+        updateMusicUI(false);
+      });
+    }
+
+    function pauseMusic() {
+      bgMusic.pause();
+      updateMusicUI(false);
+    }
+
+    function toggleAudio() {
+      if (bgMusic.paused) {
+        playMusic();
+      } else {
+        pauseMusic();
+      }
+    }
+
+    // عند تشغيل الفيديو -> تفصل الأغنية فوراً
+    birthdayVideo.addEventListener('play', () => {
+      pauseMusic();
+    });
+
+    // التحقق من الباسورد (B2010)
+    function checkPassword() {
+      const input = document.getElementById('passwordInput').value.trim();
+      const errorMsg = document.getElementById('errorMsg');
+      const wrapper = document.getElementById('envelopeWrapper');
+
+      if (input === 'B2010') {
+        errorMsg.textContent = '';
+        document.getElementById('envelope-screen').classList.add('hidden');
+        document.getElementById('main-content').classList.add('visible');
+
+        // تشغيل الأغنية تلقائياً بمجرد الدخول
+        playMusic();
+      } else {
+        errorMsg.textContent = 'الباسورد غلط يا بسبوستي، جربي تاني 🎀';
+        wrapper.classList.remove('shake');
+        void wrapper.offsetWidth;
+        wrapper.classList.add('shake');
+      }
+    }
+
+    // العداد التنازلي لتاريخ 20/2/2027
+    const targetDate = new Date('2027-02-20T00:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
